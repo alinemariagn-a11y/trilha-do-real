@@ -57,6 +57,12 @@ nav [aria-current=page]{color:light-dark(#0b6b6b,#6fd6d0);font-weight:700}
 .lic .st{font-size:13px;color:var(--soft)}
 .lic.now .moeda{outline:4px dashed var(--nd);outline-offset:12px}
 .lic.now b{margin-top:18px}
+/* provas reais */
+.folha{display:grid;gap:8px}.fl{display:grid;grid-template-columns:34px repeat(5,44px) minmax(0,1fr);gap:6px;align-items:center}.fl .soft{font-size:13px}
+.fl button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);font-weight:700}
+.fl .on{background:#0d8a8a;border-color:#0d8a8a;color:#fff}.fl .ok{background:var(--okbg);border-color:#1c9a6c}.fl .no{background:var(--nobg);border-color:#d9455a}.fl button:disabled{color:inherit;cursor:default}
+.pas{margin:0;padding-left:22px;display:grid;gap:8px}.lnk{text-align:center;text-decoration:none}.blr{display:grid;gap:12px;margin-top:8px}
+@media(max-width:359px){.fl{grid-template-columns:26px repeat(5,40px) minmax(0,1fr);gap:4px}.fl button{width:40px;height:44px}}
 /* jogar */
 .et{margin-top:12px;font-size:15px}
 .tp{font-size:20px}
@@ -150,6 +156,7 @@ textarea,select{width:100%;font:16px Lexend,system-ui,sans-serif;padding:12px;bo
 <script src="questoes5.js"></script>
 <script src="jogo.js"></script>
 <script src="jogo2.js"></script>
+<script src="provas.js"></script>
 <script src="aulas.js"></script>
 <script src="plano.js"></script>
 <script>
@@ -181,7 +188,7 @@ const Q={}, L=[];
 UNITS.forEach(u=>u.licoes.forEach((l,li)=>{const id=u.id+li;L.push({id,u,l,li});l.q.forEach((q,qi)=>Q[id+'-'+qi]={id:id+'-'+qi,u,l,e:q[0],o:q[1],x:q[2]})}));
 const ids=Object.keys(Q);
 
-const zero=()=>({v:1,xp:0,li:{},dias:{},er:{},ac:{},sim:[],pl:{},qs:{},fv:{},nt:{},ag:{},au:{}});
+const zero=()=>({v:1,xp:0,li:{},dias:{},er:{},ac:{},sim:[],pl:{},qs:{},fv:{},nt:{},ag:{},au:{},pv:{}});
 let S=zero(), run=null, tab='plano', sel=null, mes=null, ref=null;
 const dia=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 // junta o progresso de dois aparelhos sem perder nada
@@ -193,7 +200,7 @@ function merge(a,b){
   r.ac={...a.ac};for(const k in b.ac||{}){const c=r.ac[k]||[0,0];if(b.ac[k][0]>c[0])r.ac[k]=b.ac[k]}
   r.pl={...a.pl};for(const k in b.pl||{})if(!r.pl[k]||b.pl[k].t>r.pl[k].t)r.pl[k]=b.pl[k];
   r.qs={...a.qs};for(const k in b.qs||{})if(!r.qs[k]||b.qs[k][0]>r.qs[k][0])r.qs[k]=b.qs[k];
-  for(const c of ['fv','nt','ag','au']){r[c]={...a[c]};for(const k in b[c]||{})if(!r[c][k]||b[c][k].t>r[c][k].t)r[c][k]=b[c][k]}
+  for(const c of ['fv','nt','ag','au','pv']){r[c]={...a[c]};for(const k in b[c]||{})if(!r[c][k]||b[c][k].t>r[c][k].t)r[c][k]=b[c][k]}
   const m={};[...a.sim,...(b.sim||[])].forEach(s=>m[s.t]=s);r.sim=Object.values(m).sort((p,q)=>p.t-q.t).slice(-40);
   return r}
 let busy=false,again=false;
@@ -211,6 +218,7 @@ function limpa(o){const r=zero(),n=x=>Number.isFinite(+x)?+x:0,D=/^\d{4}-\d\d-\d
   for(const k in o.qs||{})if(Q[k])r.qs[k]=[0,1,2].map(i=>n(o.qs[k][i]));
   for(const k in o.fv||{})if(Q[k])r.fv[k]={v:o.fv[k].v?1:0,t:n(o.fv[k].t)};
   for(const k in o.nt||{})if(Q[k])r.nt[k]={x:String(o.nt[k].x||'').slice(0,600),t:n(o.nt[k].t)};
+  for(const k in o.pv||{}){const p=REAIS.find(z=>z.id===k),a=String(o.pv[k].a||'');if(p&&/^[A-E-]*$/.test(a)&&a.length<=p.q.length)r.pv[k]={a,f:o.pv[k].f?1:0,p:o.pv[k].p?1:0,t:n(o.pv[k].t)}}
   for(const k in o.au||{})if(GRAN[k])r.au[k]={v:o.au[k].v?1:0,t:n(o.au[k].t)};
   for(const k in o.ag||{})if(L.some(l=>l.id===k)&&/^\d{4}-\d\d-\d\d$/.test(o.ag[k].d))r.ag[k]={n:Math.min(4,n(o.ag[k].n)),d:o.ag[k].d,t:n(o.ag[k].t)};
   UNITS.forEach(u=>{const c=o.ac?.[u.id];if(c)r.ac[u.id]=[n(c[0]),n(c[1])]});
@@ -323,7 +331,7 @@ ${EVENTOS[sel]?`<p class="avi">${EVENTOS[sel]}</p>`:''}
 <div>${b.map((z,i)=>{const f=feito(sel,i);return `<div class="blo" style="${corU(z.u)}"><button class="ck" role="checkbox" aria-checked="${!!f}" aria-label="${nomeU(z.u)}, ${H(z.h)}" id="ck${i}" data-ck="${i}">✓</button><div><div class="hd"><span>${nomeU(z.u)}</span><span>${H(z.h)}</span></div><p><b>${z.o}.</b> ${esc(z.x)}</p>${(()=>{const v=aulas(sel,i),s=(n,x)=>`<h3 class="et">${n}. ${x}</h3>`;let n=0;return (v.length?s(++n,'Assista')+v.map(a=>linhaAula(a,'au')).join(''):z.l.length&&w<12?`<p class="soft">Sem vídeo para este bloco. No Gran, busque: ${esc(LIC[z.l[0]].l.g)}.</p>`:'')+(z.l.length?s(++n,'Faça a lição')+z.l.map(id=>`<p><button class="lk" data-li="${id}">${LIC[id].l.t}</button>${S.li[id]?' <span class="soft">feita</span>':''}</p>`).join(''):'')})()}${z.b==='sim20'?'<button class="lk" data-sim="20">Começar o simulado médio</button>':z.b==='erros'?'<button class="lk" data-tab="erros">Abrir meus erros</button>':''}${f?`<div class="st2"><button data-h="${i}" data-v="-0.25" id="hm${i}" aria-label="Menos 15 minutos">−</button><span>estudei ${H(f)}</span><button data-h="${i}" data-v="0.25" id="hp${i}" aria-label="Mais 15 minutos">+</button></div>`:''}</div></div>`}).join('')}</div>
 ${sel===hj?cartao():''}
 ${(()=>{const t=sel===hj?atrasadas():[];return t.length?`<details><summary>Aulas atrasadas: ${t.length}</summary>${t.slice(0,15).map(a=>linhaAula(a,'at')).join('')}${t.length>15?`<p class="soft">Mostrando as 15 mais antigas.</p>`:''}</details>`:''})()}
-${b.length?'<div class="box"><h2>Jogo do dia</h2><p>Terminou o estudo? Jogue 30 passos aleatórios, com conteúdo diferente das lições.</p><button class="btn" id="jja">Jogar aleatório</button></div>':''}${b.length?caixaPdf(sel):''}
+${b.length&&realDoDia(sel)?cartaReal(realDoDia(sel),'Prova real da semana'):''}${b.length?'<div class="box"><h2>Jogo do dia</h2><p>Terminou o estudo? Jogue 30 passos aleatórios, com conteúdo diferente das lições.</p><button class="btn" id="jja">Jogar aleatório</button></div>':''}${b.length?caixaPdf(sel):''}
 <div class="box"><h2>Horas da semana ${w+1}</h2><p>${H(ts[0])} de ${H(ts[1])}</p>${Object.entries(pm).sort((a,c)=>c[1][1]-a[1][1]).map(([u,c])=>`<div class="row"><div><span>${nomeU(u)}</span><b>${H(c[0])} de ${H(c[1])}</b></div><div class="bar"><i style="width:${Math.min(100,c[0]/c[1]*100)}%;background:${COR[u]?COR[u][0]:'#0b8a88'}"></i></div></div>`).join('')}</div>
 <p class="soft">Início em 29 e 30 de dezembro, com folga de 31/12 a 3/1. Semana 2: base. Semanas 3 a 12: matéria nova, com discursiva a partir da 8. Semanas 13 e 14: simulados curtos. Semana 15: reta final, com 12 horas. Em 28/12/2026, o <a href="https://www.grancursosonline.com.br/cursos/por-concurso/bacen-banco-central-do-brasil-auditor-perfil-1-supervisao">curso do Perfil 1</a> só tinha a discursiva gravada. As outras aulas deste plano vêm de outros cursos do Gran e, onde faltava, do YouTube.</p></div>`}
 const F={m:'',a:'',s:''};
@@ -335,7 +343,7 @@ plano,
 trilha(){let achou=false;return `<div class="w pg">${cartaJogo()}</div>`+UNITS.map(u=>`<section><div class="nota" style="${css(u.id)}">${GUI}<div class="w"><div class="tx"><div class="val"><small>R$</small> ${u.nota}</div><h2>${u.nome}</h2><div class="sub">${u.peso} questões na prova. ${feitas(u)} de ${u.licoes.length} lições feitas.</div></div>${bicho(u.id)}</div></div>
 <div class="w path" style="${css(u.id)}">${ORD[u.id].map((k,i)=>{const l=u.licoes[k],id=u.id+k,s=S.li[id]||0,ab=!i||S.li[u.id+ORD[u.id][i-1]]||s,now=ab&&!s&&!achou;if(now)achou=true;
 return `<button class="lic ${ab?'':'lock'} ${now?'now':''}" id="li-${id}" data-li="${id}" ${ab?'':'disabled'} style="--x:${[0,46,0,-46][i%4]}px"><span class="moeda">${!ab?IC.lock:s?IC.star:i+1}</span><b>${l.t}</b><span class="st">${!ab?'Termine a anterior':s?['','Concluída','Muito bem','Perfeita'][s]:now?'Comece por aqui':'Disponível'}</span></button>`}).join('')}</div></section>`).join('')},
-simulado(){const qu=acha();return `<div class="w pg"><h1>Praticar</h1>${cartaJogo()}
+simulado(){const qu=acha();return `<div class="w pg"><h1>Praticar</h1>${cartaReais()}${cartaJogo()}
 <div class="box"><h2>Banco de questões</h2><p>${ids.length} questões com correção na hora.</p>
 <label for="fM">Matéria</label><select id="fM" data-f="m"><option value="">Todas</option>${UNITS.map(u=>`<option value="${u.id}" ${F.m===u.id?'selected':''}>${u.nome}</option>`).join('')}</select>
 ${F.m?`<label for="fA">Assunto</label><select id="fA" data-f="a"><option value="">Todos</option>${ORD[F.m].map(k=>`<option value="${F.m+k}" ${F.a===F.m+k?'selected':''}>${UNITS.find(u=>u.id===F.m).licoes[k].t}</option>`).join('')}</select>`:''}
@@ -348,7 +356,7 @@ ${F.m?`<label for="fA">Assunto</label><select id="fA" data-f="a"><option value="
 <div><h2>Aulas básicas</h2><p class="soft">Explicação do zero, para ler antes do simulado. Todas estão abertas.</p>${UNITS.map(u=>`<details><summary>${u.nome}</summary>${ORD[u.id].map(k=>`<p><button class="lk" data-ler="${u.id+k}">${u.licoes[k].t}</button></p>`).join('')}</details>`).join('')}</div>
 ${S.sim.length?`<div><h2>Seus resultados</h2>${S.sim.slice(-8).reverse().map(s=>`<details><summary>${new Date(s.t).toLocaleDateString('pt-BR')}: ${s.a[0]+s.a[1]} de ${s.n}${s.u?`, ${Q[s.u+'0-0'].u.nome}`:passou(s)?', acima do mínimo':', abaixo do mínimo'}</summary><p>${s.u?'Simulado de uma matéria.':`Gerais: ${s.a[0]} de ${ger(s)}. Específicos: ${s.a[1]} de ${s.n-ger(s)}.`}</p></details>`).join('')}</div>`:''}
 <div><h2>O que a FGV mais cobra</h2><p class="soft">Fatia de cada assunto em provas da FGV, segundo levantamento do <a href="https://www.tecconcursos.com.br/blog/noticias/concurso-banestes-assuntos-mais-cobrados/">TEC Concursos</a>, de dezembro de 2022.</p>${COBRA.map(c=>`<details><summary>${c[0]}</summary><p>${c[1].replace(/^./,x=>x.toUpperCase())}.</p></details>`).join('')}</div>
-<div><h2>Provas anteriores da FGV</h2><p class="soft">Cadernos e gabaritos no site oficial da banca. Precisa de internet.</p>${PROVAS.map(c=>`<details><summary>${c[0]}</summary><p>${c[1]}</p><p><a href="${c[2]}" target="_blank" rel="noopener">Abrir no site da FGV</a></p></details>`).join('')}</div>
+<div><h2>Mais provas da FGV</h2><p class="soft">Cadernos e gabaritos no site oficial da banca. Precisa de internet.</p>${PROVAS.map(c=>`<details><summary>${c[0]}</summary><p>${c[1]}</p><p><a href="${c[2]}" target="_blank" rel="noopener">Abrir no site da FGV</a></p></details>`).join('')}</div>
 <div><h2>Treino de discursiva</h2><p class="soft">A prova traz 2 questões de até 30 linhas, com 20 pontos cada. É preciso tirar ao menos 10 em cada uma. Escreva à mão e depois confira os pontos.</p>${DISC.map(d=>`<details><summary>${d[0]}</summary><p>${d[1]}</p><details><summary>Ver pontos esperados</summary><ul>${d[2].map(p=>`<li>${p}</li>`).join('')}</ul></details></details>`).join('')}</div></div>`},
 erros(){const e=erros();return `<div class="w pg"><h1>Rever</h1>${cartao()}<h2>Seus erros</h2>${e.length?`<p class="soft">Cada questão sai da lista depois de dois acertos.</p><button class="btn" id="revisar" data-rev="1">Revisar ${Math.min(10,e.length)} ${e.length>1?'questões':'questão'}</button><div>${e.map(k=>`<details><summary>${esc(Q[k].e)}</summary><p><b>${esc(Q[k].o[0])}</b></p><p>${esc(Q[k].x)}</p>${S.nt[k]?.x?`<p><b>Sua anotação:</b> ${esc(S.nt[k].x)}</p>`:''}<p><button class="lk" data-ler="${k.split('-')[0]}">Ver a aula: ${Q[k].l.t}</button></p></details>`).join('')}</div>`:`<div class="hero">${bicho('le')}<h2>Nada para revisar</h2><p class="soft">Quando você errar uma questão, ela aparece aqui com a explicação.</p></div>`}</div>`},
 eu(){const h=S.dias[dia()]||0,t=Object.values(S.ac).reduce((a,c)=>[a[0]+c[0],a[1]+c[1]],[0,0]),sem=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d});
@@ -365,6 +373,30 @@ function draw(keep){const m=$('main'),y=m.scrollTop;top_();m.innerHTML=VIEW[tab]
 /* ---------- sessão ---------- */
 const mix=id=>shuf([0,1,2,3,4]);
 function abre(r){run=r;run.ord=run.ord||Object.fromEntries(run.q.map(k=>[k,mix(k)]));$('run').hidden=false;desenha()}
+/* ---------- provas reais: caderno no site da FGV, folha de respostas e correção aqui ---------- */
+const REAL=Object.fromEntries(REAIS.map(p=>[p.id,p]));
+const pvc=(p,n)=>CAD[p.c].g[n-1], faixa=q=>{const r=[];q.forEach(n=>{const u=r[r.length-1];if(u&&u[1]===n-1)u[1]=n;else r.push([n,n])});return r.map(([a,b])=>a===b?a:b===a+1?`${a} e ${b}`:`${a} a ${b}`).join(', ')};
+// questão anulada vale para todos, como na prova
+const notaP=p=>{const a=S.pv[p.id]?.a||'';return p.q.filter((n,i)=>pvc(p,n)==='*'||a[i]===pvc(p,n)).length};
+const fora=(f,t,c='lk')=>`<a class="${c}" href="${FGV_+f}" target="_blank" rel="noopener">${t}</a>`;
+function cartaReal(p,tit){const v=S.pv[p.id],u=UNITS.find(z=>z.id===p.m);return `<div class="box"><h2>${tit||p.t}</h2><p>${tit?`<b>${p.t}.</b> `:''}${u.nome}. ${CAD[p.c].n}. ${p.q.length} questões.</p><button class="btn ${v?.f&&!tit?'alt':''}" data-pv="${p.id}">${v?.f?`Ver correção: ${notaP(p)} de ${p.q.length}`:v?.a?.trim().replace(/-/g,'')?'Continuar':'Fazer estas questões'}</button></div>`}
+const cartaReais=()=>{const f=REAIS.filter(p=>S.pv[p.id]?.f),t=REAIS.reduce((s,p)=>s+p.q.length,0);return `<div class="box"><h2>Provas reais da FGV</h2><p>${t} questões de concursos anteriores, escolhidas pelas suas matérias, com o gabarito oficial.${f.length?` Você fez ${f.length} de ${REAIS.length} blocos.`:''}</p><button class="btn" id="reais">Abrir as provas reais</button></div>`};
+function telaReal(x){
+  if(run.f==='lista')return [x+'<b>Provas reais</b>',`<h1>Provas reais da FGV</h1><p>Questões que já caíram, da mesma banca da sua prova. Elas vêm de CVM, Receita Federal e Banestes, porque o último concurso do Banco Central, em 2024, foi de outra banca.</p>
+<details><summary>Primeira vez em um concurso? Leia isto</summary><p><b>Caderno:</b> é a prova impressa. Existem os tipos 1, 2, 3 e 4, com as questões em outra ordem. Aqui é sempre o tipo 1.</p><p><b>Folha de respostas:</b> só vale o que você marca nela. No app, são as letras A a E.</p><p><b>Gabarito definitivo:</b> é a lista final de respostas, depois dos recursos.</p><p><b>Questão anulada:</b> a banca reconheceu um erro. Ela conta como certa para todo mundo.</p><p><b>Tempo:</b> treine com 3 min 20 s por questão, o ritmo da sua prova.</p></details>${UNITS.map(u=>{const a=REAIS.filter(p=>p.m===u.id);return a.length?`<section class="blr"><h2>${u.nome}</h2>${a.map(p=>cartaReal(p)).join('')}</section>`:''}).join('')}
+<section class="blr"><h2>Discursivas reais</h2>${DISCUR.map(d=>`<p>${fora(d[1],d[0])}</p>`).join('')}</section><p class="soft">Os textos são da FGV e abrem no site dela, com internet. Leis e normas podem ter mudado desde a prova.</p>`,'<button class="btn alt" id="fecha">Fechar</button>'];
+  const p=REAL[run.id],c=CAD[p.c],v=S.pv[p.id]||{a:'',f:0},a=v.a.padEnd(p.q.length,'-'),nr=[...a].filter(z=>z!=='-').length,an=p.q.filter(n=>pvc(p,n)==='*').length;
+  return [x+`<b>${UNITS.find(z=>z.id===p.m).nome}</b>`,`<div><h1>${v.f?`${notaP(p)} de ${p.q.length}`:p.t}</h1><p class="soft">${v.f?p.t+'. ':''}${c.n}.</p></div>
+${v.f?`<p>${an?`${an>1?an+' questões foram anuladas':'Uma questão foi anulada'} pela banca e ${an>1?'contam':'conta'} como certa. `:''}Volte ao caderno e tente entender cada erro antes de seguir. ${fora(c.s,'Conferir o gabarito oficial')}</p>`:`<ol class="pas"><li>Abra o caderno e vá até a <b>página ${p.pg}</b>.</li><li>Faça só as questões <b>${faixa(p.q)}</b>. As outras não combinam com o seu edital.</li><li>Volte aqui e marque as letras. Elas ficam salvas.</li></ol>`}
+${fora(c.u,'Abrir o caderno oficial','btn lnk')}
+<div class="folha">${p.q.map((n,i)=>{const g=pvc(p,n);return `<div class="fl"><b>${n}</b>${'ABCDE'.split('').map(l=>`<button id="pv${i}${l}" data-mk="${i}${l}" class="${v.f?(g===l?'ok':a[i]===l&&g!=='*'?'no':''):a[i]===l?'on':''}" aria-pressed="${a[i]===l}" aria-label="Questão ${n}, letra ${l}" ${v.f?'disabled':''}>${l}</button>`).join('')}<span class="soft">${v.f&&g==='*'?'anulada':v.f&&a[i]==='-'?'em branco':''}</span></div>`}).join('')}</div>`,
+  v.f?'<button class="btn" id="pvl">Escolher outro bloco</button><button class="btn alt" id="pvz">Refazer este</button>':run.cf?`<p role="status">Faltam ${p.q.length-nr} questões. Corrigir assim mesmo?</p><div class="two"><button class="btn alt" id="pvn">Voltar</button><button class="btn" id="pvs">Corrigir</button></div>`:`<button class="btn" id="pvok" ${nr?'':'disabled'}>Corrigir (${nr} de ${p.q.length} marcadas)</button>`]}
+function abreReal(id){run={m:'pv',q:[],ord:{},f:id?'folha':'lista',id};$('run').hidden=false;desenha();$('body').scrollTop=0}
+function marcaP(k){const p=REAL[run.id],i=parseInt(k),l=k.slice(-1),v=S.pv[p.id]||{a:'',f:0,p:0},a=[...v.a.padEnd(p.q.length,'-')];a[i]=a[i]===l?'-':l;S.pv[p.id]={...v,a:a.join(''),t:Date.now()};save();run.cf=0;const y=$('body').scrollTop;desenha();$('body').scrollTop=y;$('pv'+k)?.focus({preventScroll:true})}
+function corrigeP(){const p=REAL[run.id],v=S.pv[p.id],n=[...v.a].filter(z=>z!=='-').length;S.dias[dia()]=(S.dias[dia()]||0)+n;if(!v.p)S.xp+=notaP(p)*3;S.pv[p.id]={...v,f:1,p:1,t:Date.now()};run.cf=0;save();som(true,notaP(p)>=p.q.length*.7);desenha();$('body').scrollTop=0}
+// uma sugestão por semana, no sábado
+const realDoDia=k=>{const n=nd(k),w=Math.floor(n/7);return n>=0&&n%7===5&&w>0&&w<SEMANAS-1?REAIS[(w-1)%REAIS.length]:null};
+
 /* ---------- modo Jogar: estudo e exercícios misturados ---------- */
 const TIPO={c:'Estudo',q:'Múltipla escolha',d:'Uma das duas',r:'Julgue a resposta',m:'Memória',v:'Certo ou errado',l:'Complete',p:'Ligue os pares',o:'Coloque em ordem',n:'Digite o número'};
 const LIC=Object.fromEntries(L.map(l=>[l.id,l]));
@@ -480,6 +512,7 @@ function desenha(){
   else if(run.f==='aula'){const l=L.find(z=>z.id===run.id);h=x+`<b>${l.u.nome}</b>`;b=aulaH(run.id);p='<button class="btn" id="vai">Responder as questões</button>'}
   else if(run.f==='ver'){h=`<b>${L.find(z=>z.id===run.ver2).u.nome}</b>`;b=aulaH(run.ver2);p=run.m==='ler'?'<button class="btn" id="treina">Praticar esta lição</button><button class="btn alt" id="fecha">Fechar</button>':'<button class="btn" id="volta">Voltar</button>'}
   else if(run.m==='jg')[h,b,p]=telaJogo(x);
+  else if(run.m==='pv')[h,b,p]=telaReal(x);
   else if(run.f==='fim')[b,p]=final();
   else if(run.m==='sim'){const n=Object.keys(run.r).length;h=x+`<div class="bar"><i style="width:${n/run.q.length*100}%"></i></div><b id="clk"></b>`;b=`<p class="soft">Questão ${run.i+1} de ${run.q.length}</p>`+questao(k,run.r[k]??null,false);p=`<div class="two"><button class="btn alt" id="ant" ${run.i?'':'disabled'}>Anterior</button>${run.i<run.q.length-1?'<button class="btn" id="prox">Próxima</button>':`<button class="btn" id="entrega">Entregar (${n}/${run.q.length})</button>`}</div>`}
   else{h=x+`<div class="bar" role="progressbar" aria-valuenow="${run.ok}" aria-valuemax="${run.tot}" aria-label="Avanço"><i style="width:${run.ok/run.tot*100}%"></i></div>`;
@@ -515,6 +548,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(d.ver&&run){run.v2=run.f;run.y=$('body').scrollTop;run.f='ver';run.ver2=d.ver;desenha();$('body').scrollTop=0}
   else if(run?.m==='jg'&&(d.r!==undefined||d.par)){if(!run.ver)toque(d,b)}
   else if(d.cfg){const [g,v]=d.cfg.split(':');if(g==='m'){J.m=v==='*'?[]:J.m.includes(v)?J.m.filter(z=>z!==v):[...J.m,v]}else J[g]=g==='x'?v:+v;gJ();const y=$('body').scrollTop;desenha();$('body').scrollTop=y;$(b.id)?.focus({preventScroll:true})}
+  else if(d.pv)abreReal(d.pv);else if(d.mk&&run)marcaP(d.mk);
   else if(d.li)licao(d.li);else if(d.sim)simular(+d.sim);else if(d.rev)revisar();
   else if(b.id==='mAnt'||b.id==='mProx'){const [y,m]=mes.split('-').map(Number);mes=dia(new Date(y,m-1+(b.id==='mProx'?1:-1),1)).slice(0,7);draw(true)}
   else if(d.fav){S.fv[d.fav]={v:S.fv[d.fav]?.v?0:1,t:Date.now()};save();b.setAttribute('aria-pressed',!!S.fv[d.fav].v)}
@@ -527,9 +561,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else switch(b.id){
     case'vai':run.f='q';desenha();$('body').scrollTop=0;break;case'treina':licao(run.ver2);$('body').scrollTop=0;break;case'volta':run.f=run.v2;desenha();$('body').scrollTop=run.y;break;case'verif':verifica();$('cont')?.focus();break;case'cont':segue();break;
     case'ant':run.i--;desenha();$('body').scrollTop=0;break;case'prox':run.i++;desenha();$('body').scrollTop=0;break;case'entrega':entrega();break;
+    case'reais':case'pvl':abreReal();break;case'pvok':if(S.pv[run.id].a.padEnd(REAL[run.id].q.length,'-').includes('-')){run.cf=1;desenha()}else corrigeP();break;case'pvn':run.cf=0;desenha();break;case'pvs':corrigeP();break;case'pvz':S.pv[run.id]={a:'',f:0,p:1,t:Date.now()};save();desenha();$('body').scrollTop=0;break;
     case'jogar':jogar();break;case'comeca':comeca(run?.al);break;case'jja':comeca(true);break;case'jseg':anda();break;case'jver':confere();break;
     case'jvira':run.it[run.i].a=1;desenha();break;case'jsim':julga(true);anda();break;case'jnao':julga(false);anda();break;
-    case'sair':if(run.f==='cfg')fecha();else if(run.m==='jg'&&!run.li){if(run.ok+run.er)run.f='fim',run.ver=false,desenha(),$('body').scrollTop=0;else fecha()}else{run.v=run.f;run.f='sair';desenha()}break;
+    case'sair':if(run.f==='cfg'||run.m==='pv')fecha();else if(run.m==='jg'&&!run.li){if(run.ok+run.er)run.f='fim',run.ver=false,desenha(),$('body').scrollTop=0;else fecha()}else{run.v=run.f;run.f='sair';desenha()}break;
     case'fica':run.f=run.v;desenha();break;case'fecha':fecha();break}});
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d.f){F[d.f]=e.target.value;if(d.f==='m')F.a='';draw(true);$(e.target.id)?.focus({preventScroll:true})}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='jnum'){e.preventDefault();confere()}});
