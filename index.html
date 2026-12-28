@@ -58,6 +58,7 @@ nav [aria-current=page]{color:light-dark(#0b6b6b,#6fd6d0);font-weight:700}
 .lic.now .moeda{outline:4px dashed var(--nd);outline-offset:12px}
 .lic.now b{margin-top:18px}
 /* provas reais */
+.exq{border-left:4px solid #1c9a6c;padding:2px 0 2px 12px;margin:0 0 14px}.exq.nao{border-color:#d9455a}.exq p{margin:4px 0 0}
 .folha{display:grid;gap:8px}.fl{display:grid;grid-template-columns:34px repeat(5,44px) minmax(0,1fr);gap:6px;align-items:center}.fl .soft{font-size:13px}
 .fl button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);font-weight:700}
 .fl .on{background:#0d8a8a;border-color:#0d8a8a;color:#fff}.fl .ok{background:var(--okbg);border-color:#1c9a6c}.fl .no{background:var(--nobg);border-color:#d9455a}.fl button:disabled{color:inherit;cursor:default}
@@ -157,6 +158,7 @@ textarea,select{width:100%;font:16px Lexend,system-ui,sans-serif;padding:12px;bo
 <script src="jogo.js"></script>
 <script src="jogo2.js"></script>
 <script src="provas.js"></script>
+<script src="expl.js"></script>
 <script src="aulas.js"></script>
 <script src="plano.js"></script>
 <script>
@@ -349,7 +351,7 @@ simulado(){const qu=acha();return `<div class="w pg"><h1>Praticar</h1>${cartaRea
 ${F.m?`<label for="fA">Assunto</label><select id="fA" data-f="a"><option value="">Todos</option>${ORD[F.m].map(k=>`<option value="${F.m+k}" ${F.a===F.m+k?'selected':''}>${UNITS.find(u=>u.id===F.m).licoes[k].t}</option>`).join('')}</select>`:''}
 <label for="fS">Mostrar</label><select id="fS" data-f="s">${[['','Todas as questões'],['n','Ainda não respondidas'],['e','Que já errei'],['f','Favoritas'],['v','Casos no estilo FGV']].map(o=>`<option value="${o[0]}" ${F.s===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
 <button class="btn" id="banco" ${qu.length?'':'disabled'}>${qu.length?`Responder ${Math.min(10,qu.length)} de ${qu.length}`:'Nenhuma questão com esse filtro'}</button></div>
-<div><h2>Simulados curtos</h2><p class="soft">Sem correção durante o teste. No fim, cada erro vem com a explicação e a aula básica.</p></div>
+<div><h2>Simulados curtos</h2><p class="soft">Sem correção durante o teste. No fim, todas as questões vêm com a explicação, as certas e as erradas.</p></div>
 <div class="box"><h2>Mini</h2><p>10 questões em 33 minutos, com 3 de gerais e 7 de específicos.</p><button class="btn" id="sim10" data-sim="10">Começar o mini</button></div>
 <div class="box"><h2>Médio</h2><p>20 questões em 1 h 06 min, com 6 de gerais e 14 de específicos.</p><button class="btn" id="sim20" data-sim="20">Começar o médio</button></div>
 <div class="box"><h2>De uma matéria</h2><label for="mat">10 questões da matéria que você escolher</label><select id="mat">${UNITS.map(u=>`<option value="${u.id}">${u.nome}</option>`).join('')}</select><button class="btn" id="simmat">Começar</button></div>
@@ -387,9 +389,9 @@ function telaReal(x){
 <section class="blr"><h2>Discursivas reais</h2>${DISCUR.map(d=>`<p>${fora(d[1],d[0])}</p>`).join('')}</section><p class="soft">Os textos são da FGV e abrem no site dela, com internet. Leis e normas podem ter mudado desde a prova.</p>`,'<button class="btn alt" id="fecha">Fechar</button>'];
   const p=REAL[run.id],c=CAD[p.c],v=S.pv[p.id]||{a:'',f:0},a=v.a.padEnd(p.q.length,'-'),nr=[...a].filter(z=>z!=='-').length,an=p.q.filter(n=>pvc(p,n)==='*').length;
   return [x+`<b>${UNITS.find(z=>z.id===p.m).nome}</b>`,`<div><h1>${v.f?`${notaP(p)} de ${p.q.length}`:p.t}</h1><p class="soft">${v.f?p.t+'. ':''}${c.n}.</p></div>
-${v.f?`<p>${an?`${an>1?an+' questões foram anuladas':'Uma questão foi anulada'} pela banca e ${an>1?'contam':'conta'} como certa. `:''}Volte ao caderno e tente entender cada erro antes de seguir. ${fora(c.s,'Conferir o gabarito oficial')}</p>`:`<ol class="pas"><li>Abra o caderno e vá até a <b>página ${p.pg}</b>.</li><li>Faça só as questões <b>${faixa(p.q)}</b>. As outras não combinam com o seu edital.</li><li>Volte aqui e marque as letras. Elas ficam salvas.</li></ol>`}
+${v.f?`<p>${an?`${an>1?an+' questões foram anuladas':'Uma questão foi anulada'} pela banca e ${an>1?'contam':'conta'} como certa. `:''}Cada questão vem com a explicação, acertando ou errando. Deixe o caderno aberto para acompanhar. ${fora(c.s,'Conferir o gabarito oficial')}</p>`:`<ol class="pas"><li>Abra o caderno e vá até a <b>página ${p.pg}</b>.</li><li>Faça só as questões <b>${faixa(p.q)}</b>. As outras não combinam com o seu edital.</li><li>Volte aqui e marque as letras. Elas ficam salvas.</li></ol>`}
 ${fora(c.u,'Abrir o caderno oficial','btn lnk')}
-<div class="folha">${p.q.map((n,i)=>{const g=pvc(p,n);return `<div class="fl"><b>${n}</b>${'ABCDE'.split('').map(l=>`<button id="pv${i}${l}" data-mk="${i}${l}" class="${v.f?(g===l?'ok':a[i]===l&&g!=='*'?'no':''):a[i]===l?'on':''}" aria-pressed="${a[i]===l}" aria-label="Questão ${n}, letra ${l}" ${v.f?'disabled':''}>${l}</button>`).join('')}<span class="soft">${v.f&&g==='*'?'anulada':v.f&&a[i]==='-'?'em branco':''}</span></div>`}).join('')}</div>`,
+<div class="folha">${p.q.map((n,i)=>{const g=pvc(p,n);return `<div class="fl"><b>${n}</b>${'ABCDE'.split('').map(l=>`<button id="pv${i}${l}" data-mk="${i}${l}" class="${v.f?(g===l?'ok':a[i]===l&&g!=='*'?'no':''):a[i]===l?'on':''}" aria-pressed="${a[i]===l}" aria-label="Questão ${n}, letra ${l}" ${v.f?'disabled':''}>${l}</button>`).join('')}<span class="soft">${v.f&&g==='*'?'anulada':v.f&&a[i]==='-'?'em branco':''}</span></div>${v.f?`<div class="exq ${g==='*'||a[i]===g?'sim':'nao'}"><b>${g==='*'?'Anulada':a[i]===g?'Você acertou':a[i]==='-'?`Em branco. Certa: ${g}`:`Você errou. Certa: ${g}`}</b><p>${esc(EXP[p.c][n])}</p></div>`:''}`}).join('')}</div>`,
   v.f?'<button class="btn" id="pvl">Escolher outro bloco</button><button class="btn alt" id="pvz">Refazer este</button>':run.cf?`<p role="status">Faltam ${p.q.length-nr} questões. Corrigir assim mesmo?</p><div class="two"><button class="btn alt" id="pvn">Voltar</button><button class="btn" id="pvs">Corrigir</button></div>`:`<button class="btn" id="pvok" ${nr?'':'disabled'}>Corrigir (${nr} de ${p.q.length} marcadas)</button>`]}
 function abreReal(id){run={m:'pv',q:[],ord:{},f:id?'folha':'lista',id};$('run').hidden=false;desenha();$('body').scrollTop=0}
 function marcaP(k){const p=REAL[run.id],i=parseInt(k),l=k.slice(-1),v=S.pv[p.id]||{a:'',f:0,p:0},a=[...v.a.padEnd(p.q.length,'-')];a[i]=a[i]===l?'-':l;S.pv[p.id]={...v,a:a.join(''),t:Date.now()};save();run.cf=0;const y=$('body').scrollTop;desenha();$('body').scrollTop=y;$('pv'+k)?.focus({preventScroll:true})}
@@ -523,7 +525,7 @@ function desenha(){
 function final(){
   if(run.m==='sim'){const s=run.res,er=run.q.filter(k=>run.r[k]!==0),g=ger(s),bom=s.u?s.a[0]+s.a[1]>=s.n*.7:passou(s);return [`<div class="hero">${bicho(s.u||(bom?'di':'le'))}<h1>${s.a[0]+s.a[1]} de ${s.n}</h1><h2>${s.u?(bom?'Matéria no bom caminho':'Vale rever as aulas abaixo'):bom?'Acima do mínimo da objetiva':'Abaixo do mínimo desta vez'}</h2></div>
 ${s.u?'':`<div class="nums" style="grid-template-columns:1fr 1fr"><div><b>${s.a[0]}/${g}</b><span>gerais, mínimo ${Math.ceil(g/2)}</span></div><div><b>${s.a[1]}/${s.n-g}</b><span>específicos, mínimo ${Math.ceil((s.n-g)/2)}</span></div></div>`}
-${er.length?`<div><h2>O que revisar</h2>${er.map(k=>`<details><summary>${esc(Q[k].e)}</summary><p>Sua resposta: ${run.r[k]===undefined?'em branco':esc(Q[k].o[run.r[k]])}</p><p><b>Certa: ${esc(Q[k].o[0])}</b></p><p>${esc(Q[k].x)}</p><p><button class="lk" data-ver="${k.split('-')[0]}">Ver a aula: ${Q[k].l.t}</button></p></details>`).join('')}</div>`:''}`,'<button class="btn" id="fecha">Voltar</button>']}
+${er.length?`<div><h2>O que revisar</h2>${er.map(k=>`<details><summary>${esc(Q[k].e)}</summary><p>Sua resposta: ${run.r[k]===undefined?'em branco':esc(Q[k].o[run.r[k]])}</p><p><b>Certa: ${esc(Q[k].o[0])}</b></p><p>${esc(Q[k].x)}</p><p><button class="lk" data-ver="${k.split('-')[0]}">Ver a aula: ${Q[k].l.t}</button></p></details>`).join('')}</div>`:''}${er.length<run.q.length?`<div><h2>O que você acertou</h2>${run.q.filter(k=>run.r[k]===0).map(k=>`<details><summary>${esc(Q[k].e)}</summary><p><b>Certa: ${esc(Q[k].o[0])}</b></p><p>${esc(Q[k].x)}</p></details>`).join('')}</div>`:''}`,'<button class="btn" id="fecha">Voltar</button>']}
   if(run.m==='esp')return [`<div class="hero">${bicho('en')}<h1>${run.tot-run.er} de ${run.tot}</h1><h2>+${run.xp} pontos</h2></div><div><h2>Próximas revisões</h2>${Object.entries(run.as).map(([l,z])=>`<p><b>${L.find(q=>q.id===l).l.t}</b>: ${z[1]===2?'acertou as duas':'teve erro'}, volta ${quando(S.ag[l].d)}. ${z[1]===2?'':`<button class="lk" data-ver="${l}">Rever a aula</button>`}</p>`).join('')}</div>`,paraRever().length?'<button class="btn" id="rever">Próxima rodada</button><button class="btn alt" id="fecha">Voltar</button>':'<button class="btn" id="fecha">Continuar</button>'];
   if(run.m==='bq'){const c=run.tot-run.er;return [`<div class="hero">${bicho(F.m||'fi')}<h1>${c} de ${run.tot}</h1><p>${run.er?'As que você errou foram para a aba Rever.':'Tudo certo nesta rodada.'}</p><h2>+${run.xp} pontos</h2></div>`,'<button class="btn" id="banco">Mais questões</button><button class="btn alt" id="fecha">Voltar</button>']}
   const u='en';
