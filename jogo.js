@@ -5,7 +5,6 @@ const jV=(u,t,c,x)=>JOGO.push({u,k:'v',t,c,x}), jL=(u,t,o,x)=>JOGO.push({u,k:'l'
 /* raciocínio lógico */
 jV('rl','A negação de “Todo auditor é contador” é “Nenhum auditor é contador”.',0,'Basta uma exceção: “Algum auditor não é contador”.');
 jV('rl','Se P é falsa, a frase “Se P, então Q” é verdadeira.',1,'A condicional só é falsa quando a primeira parte é verdadeira e a segunda é falsa.');
-jV('rl','Um preço que sobe 10% e depois cai 10% volta ao valor inicial.',0,'1,10 × 0,90 = 0,99. Ele termina 1% abaixo do início.');
 jV('rl','A mediana de 3, 9 e 4 é 9.',0,'Primeiro ordene: 3, 4, 9. O do meio é 4.');
 jV('rl','Se A e B são independentes, a chance de os dois ocorrerem é o produto das chances.',1,'P(A e B) = P(A) × P(B), só quando são independentes.');
 jV('rl','A frase “P ou Q” só é falsa quando as duas partes são falsas.',1,'Basta uma parte verdadeira para o “ou” ser verdadeiro.');
@@ -17,7 +16,6 @@ jN('rl','Quantos anagramas tem a palavra ROMA?',24,'','4 letras diferentes: 4 ×
 jN('rl','Qual é a média de 4, 8 e 12?',8,'','(4 + 8 + 12) ÷ 3 = 8.');
 jN('rl','Qual é o próximo número? 2, 6, 18, …',54,'','Cada termo é o anterior vezes 3.');
 jN('rl','Um triângulo retângulo tem catetos 6 e 8. Quanto mede a hipotenusa?',10,'','36 + 64 = 100, e a raiz é 10.');
-jN('rl','R$ 1.000 a juros simples de 2% ao mês, por 5 meses. Quanto rende de juros?',100,'reais','1.000 × 0,02 × 5 = 100.');
 jN('rl','Em um dado comum, qual é a chance de sair número par, em %?',50,'%','São 3 casos em 6.');
 jP('rl','Ligue cada frase à sua negação',[['Todo A é B','Algum A não é B'],['Algum A é B','Nenhum A é B'],['A e B','Não A ou não B'],['Se A, então B','A e não B']]);
 jP('rl','Ligue o conectivo à regra',[['e','Verdadeiro só se as duas partes forem'],['ou','Falso só se as duas partes forem falsas'],['se… então','Falso só de verdadeiro para falso'],['se e somente se','Verdadeiro quando as partes têm o mesmo valor']]);
@@ -31,10 +29,8 @@ jV('le','Pela Lei Anticorrupção, a empresa só responde se houver culpa dos do
 jV('le','Punir a empresa pela Lei Anticorrupção livra os seus dirigentes.',0,'Os dirigentes respondem também, na medida da sua culpabilidade.');
 jV('le','A advertência da Lei 8.112 pode ser só verbal.',0,'Ela é aplicada por escrito.');
 jV('le','O acordo de leniência livra a empresa de reparar o dano.',0,'O dever de reparar integralmente o dano continua.');
-jV('le','A suspensão do servidor não pode passar de 90 dias.',1,'É o limite da Lei 8.112.');
 jV('le','Abandono de cargo é a ausência intencional por mais de 30 dias seguidos.',1,'A pena é de demissão.');
 jL('le','Inassiduidade habitual é faltar sem justificativa por ___ dias, interpolados, em 12 meses.',['60','30','15','90'],'São 60 dias não seguidos no período de 12 meses.');
-jL('le','Na Lei Anticorrupção, a multa vai de 0,1% a ___ do faturamento bruto.',['20%','10%','30%','50%'],'E nunca é inferior à vantagem auferida, quando for possível estimá-la.');
 jL('le','O “E” de LIMPE é ___.',['eficiência','economia','equidade','ética'],'Legalidade, impessoalidade, moralidade, publicidade e eficiência.');
 jN('le','Qual é o prazo do processo disciplinar comum, em dias, antes da prorrogação?',60,'dias','São 60 dias, prorrogáveis por igual prazo.');
 jP('le','Ligue o princípio ao sentido',[['Legalidade','Agir conforme a lei'],['Impessoalidade','Não favorecer nem perseguir'],['Publicidade','Divulgar os atos'],['Eficiência','Bom resultado com bom uso dos recursos']]);
@@ -93,8 +89,6 @@ jL('co','No estágio 1, a perda esperada considera os próximos ___.',['12 meses
 jL('co','A DFC separa os fluxos em operacional, de investimento e de ___.',['financiamento','provisão','resultado','tributação'],'Financiamento trata de capital próprio e de terceiros.');
 jN('co','Ativo de 500 e passivo de 320. Qual é o patrimônio líquido?',180,'','500 − 320 = 180.');
 jN('co','Máquina de 12.000, residual de 2.000 e vida de 5 anos. Qual é a depreciação anual, em linha reta?',2000,'','(12.000 − 2.000) ÷ 5 = 2.000.');
-jN('co','Ativo circulante 300 e passivo circulante 200. Qual é a liquidez corrente?',1.5,'','300 ÷ 200 = 1,5.');
-jN('co','Coligada com 30% de participação lucrou 200. Qual é o resultado de equivalência?',60,'','200 × 30% = 60.');
 jP('co','Ligue o CPC ao tema',[['CPC 01','Redução ao valor recuperável'],['CPC 06','Arrendamentos'],['CPC 25','Provisões'],['CPC 46','Valor justo']]);
 jP('co','Ligue o CPC ao tema',[['CPC 03','Fluxos de caixa'],['CPC 05','Partes relacionadas'],['CPC 23','Políticas, estimativas e erros'],['CPC 24','Evento subsequente']]);
 jP('co','Ligue o CPC ao tema',[['CPC 10','Pagamento baseado em ações'],['CPC 33','Benefícios a empregados'],['CPC 41','Resultado por ação'],['CPC 47','Receita de contrato com cliente']]);
@@ -105,17 +99,11 @@ jO('co','Os cinco passos da receita no CPC 47',['Identificar o contrato','Identi
 jV('su','O capital principal é a parte de melhor qualidade do patrimônio de referência.',1,'É a primeira a absorver perdas, com ações e lucros retidos.');
 jV('su','O LCR mede a resistência a 30 dias de estresse.',1,'Compara ativos líquidos com as saídas líquidas de caixa do período.');
 jV('su','A razão de alavancagem pondera os ativos pelo risco.',0,'Ela não pondera. Por isso complementa o índice de Basileia.');
-jV('su','O Pilar 3 de Basileia trata da divulgação de informações.',1,'É a disciplina de mercado.');
-jV('su','O banco deve avisar o cliente de que o comunicou ao Coaf.',0,'A comunicação é sigilosa.');
-jV('su','No Open Finance, os dados são compartilhados sem consentimento.',0,'O consentimento do cliente é a base do sistema.');
 jV('su','O saldo em conta de pagamento se confunde com o patrimônio da instituição de pagamento.',0,'A Lei 12.865 separa esses recursos do patrimônio da instituição.');
 jV('su','O NSFR tem horizonte de um ano.',1,'Ele estimula captação estável para ativos de prazo longo.');
 jL('su','O mínimo de capital principal é de ___ do RWA.',['4,5%','6%','8%','2,5%'],'Nível I: 6%. Patrimônio de referência: 8%.');
 jL('su','O adicional de conservação de capital é de ___ do RWA.',['2,5%','4,5%','1%','8%'],'Ele é cumprido com capital principal.');
-jL('su','LCR = ativos de alta liquidez ÷ ___ em 30 dias.',['saídas líquidas de caixa','depósitos totais','perdas de crédito','ativos ponderados'],'O mínimo é de 100%.');
-jN('su','PR de 90 e RWA de 1.000. Qual é o índice de Basileia, em %?',9,'%','90 ÷ 1.000 = 9%.');
 jN('su','RWA de 2.000 e mínimo de 8%. Qual é o PR mínimo?',160,'','2.000 × 8% = 160.');
-jN('su','Ativos líquidos de 150 e saídas líquidas de 120. Qual é o LCR, em %?',125,'%','150 ÷ 120 = 1,25.');
 jP('su','Ligue o risco ao problema',[['Crédito','O devedor não paga'],['Mercado','Preços e taxas mudam'],['Liquidez','Falta dinheiro na hora certa'],['Operacional','Falha de pessoas, processos ou sistemas']]);
 jP('su','Os três pilares de Basileia',[['Pilar 1','Requerimentos mínimos'],['Pilar 2','Revisão pelo supervisor'],['Pilar 3','Divulgação ao mercado']]);
 jP('su','Ligue o sistema à função',[['STR','Transferência de reservas'],['SPI','Liquidação do Pix'],['DICT','Chaves do Pix'],['Selic','Títulos públicos federais']]);
@@ -133,7 +121,6 @@ jV('di','A Administração tem 5 anos para anular ato favorável ao cidadão de 
 jV('di','Para punir a lavagem, é preciso antes condenar alguém pelo crime anterior.',0,'Bastam indícios suficientes da infração penal antecedente.');
 jV('di','No dolo eventual, a pessoa assume o risco de produzir o resultado.',1,'Na culpa consciente, ela confia que o resultado não virá.');
 jV('di','Para o banco, o cheque é pagável à vista mesmo com data futura.',1,'Quem deposita antes do combinado pode ter de indenizar o emitente.');
-jV('di','O mandato dos dirigentes do Banco Central é de 4 anos.',1,'Os mandatos não começam todos juntos. É permitida uma recondução.');
 jL('di','Na cooperativa singular, o voto é por ___.',['pessoa','quota','capital','antiguidade'],'Cada associado tem um voto.');
 jL('di','Na recuperação judicial, as execuções ficam suspensas por ___ dias, em regra.',['180','60','90','365'],'O prazo pode ser prorrogado uma vez, em caso excepcional.');
 jL('di','Concluída a instrução, a Administração tem até ___ dias para decidir, prorrogáveis.',['30','10','60','90'],'Regra da Lei 9.784, com prorrogação por igual período, se motivada.');
@@ -149,22 +136,15 @@ jO('di','Caminho do crime',['Cogitação','Preparação','Execução','Consumaç
 jO('di','Quem recebe antes na falência',['Trabalhistas, até 150 salários','Garantia real','Tributários','Quirografários','Subordinados'],'É a ordem entre créditos concursais. Os extraconcursais vêm antes de todos.');
 
 /* finanças */
-jV('fi','Quando os juros sobem, o preço do título prefixado cai.',1,'O mesmo valor futuro é descontado por uma taxa maior.');
 jV('fi','A diversificação elimina o risco sistemático.',0,'Ela reduz o risco específico. O do mercado permanece.');
-jV('fi','O VaR mostra a maior perda possível.',0,'Mostra um limite para certo nível de confiança. A perda pode ser maior.');
 jV('fi','Quem compra uma opção perde no máximo o prêmio.',1,'Quem vende é que assume obrigação.');
-jV('fi','A duration de um título sem cupom é igual ao seu prazo.',1,'Só há um pagamento, no vencimento.');
 jV('fi','A LFT é um título prefixado.',0,'Ela acompanha a taxa Selic.');
 jV('fi','Exigir garantia reduz principalmente a chance de calote (PD).',0,'Reduz a perda em caso de calote, a LGD.');
 jV('fi','O Expected Shortfall é maior ou igual ao VaR do mesmo nível de confiança.',1,'Ele é a média das perdas que passam do VaR.');
 jV('fi','O contrato futuro tem ajuste diário.',1,'Ganhos e perdas são acertados todo dia.');
-jL('fi','CAPM: retorno exigido = taxa livre de risco + beta × ___.',['prêmio de risco do mercado','inflação','desvio padrão','taxa de câmbio'],'Prêmio = retorno do mercado menos a taxa livre de risco.');
 jL('fi','Quem vende uma opção de venda pode ser obrigado a ___.',['comprar o ativo','vender o ativo','pagar dividendos','emitir ações'],'O comprador da opção tem o direito de vender para ele.');
 jL('fi','Taxa real = (1 + nominal) ÷ (1 + ___) − 1.',['inflação','Selic','beta','prazo'],'A divisão desconta a perda do poder de compra.');
-jN('fi','CAPM: livre de risco 10%, mercado 16%, beta 0,5. Qual é o retorno exigido, em %?',13,'%','10 + 0,5 × 6 = 13.');
 jN('fi','R$ 1.000 a 10% ao ano, juros compostos, 2 anos. Qual é o valor final?',1210,'reais','1.000 × 1,1 × 1,1 = 1.210.');
-jN('fi','Opção de compra com exercício 100, prêmio 5 e ativo a 112 no vencimento. Qual é o ganho?',7,'reais','112 − 100 − 5 = 7.');
-jN('fi','PD de 4%, LGD de 50% e exposição de 100.000. Qual é a perda esperada?',2000,'reais','0,04 × 0,50 × 100.000 = 2.000.');
 jN('fi','Duration modificada 4 e alta de 1 ponto nos juros. De quantos % é a queda aproximada do preço?',4,'%','Variação aproximada = duration modificada × variação da taxa.');
 jP('fi','Ligue o título à remuneração',[['LTN','Prefixada, sem cupom'],['NTN-F','Prefixada, com cupom'],['LFT','Taxa Selic'],['NTN-B','IPCA mais juros']]);
 jP('fi','Ligue a grega à sensibilidade',[['Delta','Preço do ativo'],['Gama','Mudança do delta'],['Vega','Volatilidade'],['Teta','Passagem do tempo']]);
