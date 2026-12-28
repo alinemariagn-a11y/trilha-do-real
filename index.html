@@ -58,6 +58,7 @@ nav [aria-current=page]{color:light-dark(#0b6b6b,#6fd6d0);font-weight:700}
 .lic.now .moeda{outline:4px dashed var(--nd);outline-offset:12px}
 .lic.now b{margin-top:18px}
 /* jogar */
+.et{margin-top:12px;font-size:15px}
 .tp{font-size:20px}
 .op.on{border-color:#0d8a8a;background:light-dark(#dff5f4,#133b3c)}
 .op.s{display:block;text-align:center;font-weight:500;width:100%;overflow-wrap:anywhere}
@@ -318,7 +319,7 @@ function plano(){
 <div><h2>${pd(sel).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())}</h2><p class="soft">${b.length?`Semana ${w+1} de ${SEMANAS}: ${fase(w).nome.toLowerCase()}. Marque o ✓ da matéria e de cada aula que terminar.`:'Sem blocos de estudo neste dia.'}</p></div>
 ${metaDia(sel)}
 ${EVENTOS[sel]?`<p class="avi">${EVENTOS[sel]}</p>`:''}
-<div>${b.map((z,i)=>{const f=feito(sel,i);return `<div class="blo" style="${corU(z.u)}"><button class="ck" role="checkbox" aria-checked="${!!f}" aria-label="${nomeU(z.u)}, ${H(z.h)}" id="ck${i}" data-ck="${i}">✓</button><div><div class="hd"><span>${nomeU(z.u)}</span><span>${H(z.h)}</span></div><p><b>${z.o}.</b> ${esc(z.x)}</p>${z.l.map(id=>{const l=L.find(q=>q.id===id).l;return `<button class="lk" data-ler="${id}">Aula no app: ${l.t}</button>`}).join('')}${aulas(sel,i).map(a=>linhaAula(a,'au')).join('')||(z.l.length&&w<12?`<p class="soft">Sem vídeo para este bloco. Estude pela aula do app e por questões. No Gran, busque: ${esc(L.find(q=>q.id===z.l[0]).l.g)}.</p>`:'')}${z.b==='sim20'?'<button class="lk" data-sim="20">Começar o simulado médio</button>':z.b==='erros'?'<button class="lk" data-tab="erros">Abrir meus erros</button>':''}${f?`<div class="st2"><button data-h="${i}" data-v="-0.25" id="hm${i}" aria-label="Menos 15 minutos">−</button><span>estudei ${H(f)}</span><button data-h="${i}" data-v="0.25" id="hp${i}" aria-label="Mais 15 minutos">+</button></div>`:''}</div></div>`}).join('')}</div>
+<div>${b.map((z,i)=>{const f=feito(sel,i);return `<div class="blo" style="${corU(z.u)}"><button class="ck" role="checkbox" aria-checked="${!!f}" aria-label="${nomeU(z.u)}, ${H(z.h)}" id="ck${i}" data-ck="${i}">✓</button><div><div class="hd"><span>${nomeU(z.u)}</span><span>${H(z.h)}</span></div><p><b>${z.o}.</b> ${esc(z.x)}</p>${(()=>{const v=aulas(sel,i),s=(n,x)=>`<h3 class="et">${n}. ${x}</h3>`;let n=0;return (v.length?s(++n,'Assista')+v.map(a=>linhaAula(a,'au')).join(''):z.l.length&&w<12?`<p class="soft">Sem vídeo para este bloco. No Gran, busque: ${esc(LIC[z.l[0]].l.g)}.</p>`:'')+(z.l.length?s(++n,'Faça a lição')+z.l.map(id=>`<p><button class="lk" data-li="${id}">${LIC[id].l.t}</button>${S.li[id]?' <span class="soft">feita</span>':''}</p>`).join('')+s(++n,'Jogue para fixar')+`<button class="lk" data-bl="${z.l.join()}">Rodada de 15 passos deste assunto</button>`:'')})()}${z.b==='sim20'?'<button class="lk" data-sim="20">Começar o simulado médio</button>':z.b==='erros'?'<button class="lk" data-tab="erros">Abrir meus erros</button>':''}${f?`<div class="st2"><button data-h="${i}" data-v="-0.25" id="hm${i}" aria-label="Menos 15 minutos">−</button><span>estudei ${H(f)}</span><button data-h="${i}" data-v="0.25" id="hp${i}" aria-label="Mais 15 minutos">+</button></div>`:''}</div></div>`}).join('')}</div>
 ${sel===hj?cartao():''}
 ${(()=>{const t=sel===hj?atrasadas():[];return t.length?`<details><summary>Aulas atrasadas: ${t.length}</summary>${t.slice(0,15).map(a=>linhaAula(a,'at')).join('')}${t.length>15?`<p class="soft">Mostrando as 15 mais antigas.</p>`:''}</details>`:''})()}
 ${b.length?caixaPdf(sel):''}
@@ -379,7 +380,7 @@ const extra=j=>{const g=JOGO[j],b={k:g.k,j};return g.k==='v'?{...b,a:null}:g.k==
 function tira(nome,todos){const f=run.fl;if(!f[nome]?.length)f[nome]=shuf(todos());return f[nome].pop()}
 function proximo(){
   if(run.pend){const p=run.pend;run.pend=null;return p}
-  const us=J.m.length?J.m:UNITS.map(u=>u.id), li=run.a?[run.a]:L.filter(l=>us.includes(l.u.id)).map(l=>l.id);
+  const us=J.m.length?J.m:UNITS.map(u=>u.id), li=run.a?[].concat(run.a):L.filter(l=>us.includes(l.u.id)).map(l=>l.id);
   const daLicao=l=>{const r=Math.random();if(r<.15)return memo(l,rnd(3));const q=tira('q'+l,()=>LIC[l].l.q.map((_,i)=>l+'-'+i));return quest(q,r<.6?'q':r<.8?'d':'r')};
   const pc={es:.42,eq:.27,pe:.1}[J.x], resta=run.n?run.n-run.it.length:9;
   if(resta>1&&Math.random()<pc){const l=tira('l',()=>li);run.pend=daLicao(l);if(run.pend.k==='m')run.pend=quest(tira('q'+l,()=>LIC[l].l.q.map((_,i)=>l+'-'+i)),'q');return cart(l,tira('c'+l,()=>[0,1,2,3,4]))}
@@ -388,7 +389,7 @@ function proximo(){
 const base=()=>({m:'jg',q:[],i:0,it:[],fl:{},n:0,feito:0,ok:0,er:0,sq:0,mx:0,xp:0,ver:false,f:'jogo',err:[]});
 function jogar(){abre({...base(),f:'cfg'});$('body').scrollTop=0}
 const enche=()=>{while(run.it.length<run.i+6)run.it.push(proximo())};
-function comeca(){gJ();run={...base(),ord:{},n:J.n,a:J.m.length===1&&J.a.startsWith(J.m[0])?J.a:''};if(run.n)while(run.it.length<run.n)run.it.push(proximo());else enche();desenha();$('body').scrollTop=0}
+function comeca(bl){gJ();run={...base(),ord:{},n:bl?15:J.n,bl,a:bl||(J.m.length===1&&J.a.startsWith(J.m[0])?J.a:'')};$('run').hidden=false;if(run.n)while(run.it.length<run.n)run.it.push(proximo());else enche();desenha();$('body').scrollTop=0}
 // lição da trilha: 15 passos, com cartões entre as perguntas
 function licao(id){const l=LIC[id].l,q=shuf(l.q.map((_,i)=>id+'-'+i)),v=shuf(['d','r',ate(['d','r'])]);
   const it=[cart(id,0),quest(q[0],'q'),cart(id,1),quest(q[1],'q'),memo(id,0),cart(id,2),quest(q[2],'q'),quest(q[0],v[0]),cart(id,3),quest(q[3],'q'),memo(id,1+rnd(2)),cart(id,4),q[4]?quest(q[4],'q'):quest(q[3],ate(['d','r'])),quest(q[1],v[1]),quest(q[2],v[2])];
@@ -510,6 +511,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(d.ver&&run){run.v2=run.f;run.y=$('body').scrollTop;run.f='ver';run.ver2=d.ver;desenha();$('body').scrollTop=0}
   else if(run?.m==='jg'&&(d.r!==undefined||d.par)){if(!run.ver)toque(d,b)}
   else if(d.cfg){const [g,v]=d.cfg.split(':');if(g==='m'){J.m=v==='*'?[]:J.m.includes(v)?J.m.filter(z=>z!==v):[...J.m,v];J.a=''}else J[g]=g==='x'?v:+v;gJ();const y=$('body').scrollTop;desenha();$('body').scrollTop=y;$(b.id)?.focus({preventScroll:true})}
+  else if(d.bl)comeca(d.bl.split(',').filter(l=>LIC[l]));
   else if(d.li)licao(d.li);else if(d.sim)simular(+d.sim);else if(d.rev)revisar();
   else if(b.id==='mAnt'||b.id==='mProx'){const [y,m]=mes.split('-').map(Number);mes=dia(new Date(y,m-1+(b.id==='mProx'?1:-1),1)).slice(0,7);draw(true)}
   else if(d.fav){S.fv[d.fav]={v:S.fv[d.fav]?.v?0:1,t:Date.now()};save();b.setAttribute('aria-pressed',!!S.fv[d.fav].v)}
@@ -522,7 +524,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else switch(b.id){
     case'vai':run.f='q';desenha();$('body').scrollTop=0;break;case'treina':licao(run.ver2);$('body').scrollTop=0;break;case'volta':run.f=run.v2;desenha();$('body').scrollTop=run.y;break;case'verif':verifica();$('cont')?.focus();break;case'cont':segue();break;
     case'ant':run.i--;desenha();$('body').scrollTop=0;break;case'prox':run.i++;desenha();$('body').scrollTop=0;break;case'entrega':entrega();break;
-    case'jogar':jogar();break;case'comeca':comeca();break;case'jseg':anda();break;case'jver':confere();break;
+    case'jogar':jogar();break;case'comeca':comeca(run?.bl);break;case'jseg':anda();break;case'jver':confere();break;
     case'jvira':run.it[run.i].a=1;desenha();break;case'jsim':julga(true);anda();break;case'jnao':julga(false);anda();break;
     case'sair':if(run.f==='cfg')fecha();else if(run.m==='jg'&&!run.li){if(run.ok+run.er)run.f='fim',run.ver=false,desenha(),$('body').scrollTop=0;else fecha()}else{run.v=run.f;run.f='sair';desenha()}break;
     case'fica':run.f=run.v;desenha();break;case'fecha':fecha();break}});

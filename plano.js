@@ -68,8 +68,7 @@ const TEMAS=[
  {pr:['Conferir o local de prova, o trajeto, o documento e a caneta de tubo transparente.'],di:['Bloco curto de questões',[18,22]],fi:['Bloco curto de questões',[15]],co:['Bloco curto de questões',[9]],su:['Bloco curto de questões',[11]],ds:4}
 ];
 // Ordem de estudo das lições em cada matéria, do básico ao avançado.
-const ORD={pt:[2,3,0,4,1,5,6],en:[0,1,2,3,4,5],rl:[0,2,3,1,4,5,6,7],le:[2,0,1,3,4],co:[0,2,1,4,5,6,7,8,3,9,10,12,11],su:[4,5,0,6,1,7,8,2,9,3,10,11,12,13],
- di:[1,5,0,6,7,2,8,9,3,10,11,12,13,14,15,16,4,17,18,19,20,21,22,23,24,25,26,27,28,29,30],fi:[3,4,5,0,6,1,7,2,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]};
+const ORD={rl:[3,0,6,5,7,4,1,2],le:[2,1,3,0,4],en:[0,1,2,3,4,5],pt:[2,3,0,4,1,5,6],co:[0,1,10,2,9,4,5,6,12,7,8,3,11],su:[4,0,5,11,6,1,7,8,2,9,13,3,10,12],fi:[3,1,4,5,0,6,15,21,7,16,19,2,8,17,20,9,22,10,18,23,11,12,13,24,14],di:[1,0,5,19,23,6,18,25,7,24,2,8,9,26,20,27,3,10,11,28,12,13,21,29,14,15,16,30,4,17,22]};
 const EVENTOS={'2027-01-04':'Abrem as inscrições, às 16h, no site da FGV. Escolha o perfil e a cidade e confira se tem direito a cotas ou atendimento especial. Hoje também começa o pedido de isenção da taxa.','2027-01-06':'Último dia para pedir isenção da taxa, até as 18h.','2027-02-04':'Último dia de inscrição, até as 18h. Confira se os documentos pedidos foram enviados.','2027-02-05':'Último dia para pagar a taxa de R$ 100.','2027-04-05':'Previsão de divulgação do local de prova.','2027-04-10':'Véspera: revisão leve, separar documento e caneta de tubo transparente, dormir cedo.','2027-04-11':'Dia da prova. Objetiva das 8h às 13h e discursiva das 16h às 20h. Portões fecham às 7h30 e às 15h30.'};
 // Provas anteriores da FGV com matérias parecidas. O app só aponta o endereço oficial.
 const PROVAS=[
