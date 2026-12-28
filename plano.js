@@ -4,15 +4,19 @@
 // ds discursiva, rv revisão, sm simulado curto, cr correção, pr preparação.
 const INICIO=new Date(2026,11,28), SEMANAS=15;
 const FASES=[
- {ate:0,nome:'Preparação',dias:[                              // 20 h
+ {ate:0,nome:'Início',dias:[[],                               // 29 e 30/12; folga de 31/12 a 03/01
   [['pr',3]],
   [['pr',1],['di',1.5],['en',.5]],
+  [],[],[],[]]},
+ {ate:1,nome:'Base',dias:[                                    // 20 h
   [['fi',1.5],['co',1],['rl',.5]],
   [['di',1.5],['su',1],['pt',.5]],
   [['fi',1],['co',1],['le',.5],['en',.5]],
+  [['di',1.5],['su',1],['pt',.5]],
+  [['fi',1.5],['co',1],['rl',.5]],
   [['di',1.5],['su',1],['co',1],['pt',.5]],
   [['rv',1]]]},
- {ate:5,nome:'Matéria nova',dias:[                            // 20 h: di 6, fi 4, co 4, su 2,5, pt 1, le 1, rl 1, en 0,5
+ {ate:6,nome:'Matéria nova',dias:[                            // 20 h: di 6, fi 4, co 4, su 2,5, pt 1, le 1, rl 1, en 0,5
   [['di',1.5],['co',1],['pt',.5]],
   [['fi',1.5],['su',1],['en',.5]],
   [['di',1.5],['co',1],['le',.5]],
@@ -47,8 +51,8 @@ const FASES=[
 ];
 // Tema de cada matéria por semana e as lições do app ligadas a ele.
 const TEMAS=[
- {pr:['Teste o curso grátis do Gran e faça um diagnóstico de 30 questões: um simulado médio e um mini aqui no app. Depois, confira as aulas do Perfil 1 e comece a juntar as declarações de experiência para a prova de títulos.'],
-  di:['Estrutura do Sistema Financeiro Nacional e primeira leitura da Lei 4.595',[1]],fi:['Para que serve o sistema financeiro; valor do dinheiro no tempo',[3,1]],co:['Balanço, resultado e estrutura conceitual (CPC 00)',[0]],su:['Quem é autorizado pelo Banco Central',[4]],pt:['Interpretação de texto',[2]],le:['Princípios da Administração',[2]],rl:['Frações, porcentagem e proporção',[3]],en:['Ler um texto curto sem dicionário',[0]]},
+ {pr:['Teste o curso grátis do Gran e faça um diagnóstico de 30 questões: um simulado médio e um mini aqui no app. Depois, confira as aulas do Perfil 1 e comece a juntar as declarações de experiência para a prova de títulos.'],di:['Estrutura do Sistema Financeiro Nacional e primeira leitura da Lei 4.595',[1]],en:['Ler um texto curto sem dicionário',[0]]},
+ {di:['Estrutura do Sistema Financeiro Nacional e primeira leitura da Lei 4.595',[1]],fi:['Para que serve o sistema financeiro; valor do dinheiro no tempo',[3,1]],co:['Balanço, resultado e estrutura conceitual (CPC 00)',[0]],su:['Quem é autorizado pelo Banco Central',[4]],pt:['Interpretação de texto',[2]],le:['Princípios da Administração',[2]],rl:['Frações, porcentagem e proporção',[3]],en:['Ler um texto curto sem dicionário',[0]]},
  {di:['CMN e Banco Central (Lei 4.595, LC 179); processo administrativo (Lei 9.784)',[1,0,5,19,23]],fi:['Instrumentos e mercados financeiros',[4,5]],co:['Cosif: estrutura, contas e documentos',[0]],su:['Autorização para funcionar; capital e patrimônio mínimos',[4]],pt:['Interpretação de texto',[2]],le:['Princípios éticos da Administração e conflito de interesses',[2]],rl:['Proposições, conectivos e conjuntos',[0]],en:['Vocabulário de risco e supervisão',[0]]},
  {di:['Processo sancionador (Lei 13.506); penalidades e termo de compromisso',[6,18,25]],fi:['Risco e retorno; carteiras; CAPM',[0,6,15,21]],co:['Instrumentos financeiros; CPC 00 e CPC 46',[1,10]],su:['Segmentação, Basileia e governança',[0,5]],pt:['Classes de palavras e período',[3]],le:['Lei 8.112: deveres e proibições',[1]],rl:['Porcentagem, juros e proporcionalidade',[3,6]],en:['Pagamentos instantâneos',[1]]},
  {di:['Sigilo bancário (LC 105); Coaf; Conselho de Recursos do SFN',[1,7,24]],fi:['Renda fixa: curva de juros, marcação a mercado, duration',[1,7,16,19]],co:['CPC 01, 06 e 25: redução de valor, arrendamento, provisões',[2,9]],su:['Patrimônio de referência, capital principal e alavancagem',[0,11]],pt:['Concordância e regência',[0]],le:['Processo disciplinar e responsabilidades',[3]],rl:['Contagem e probabilidade',[5,7]],en:['Ideias principais e secundárias',[2]]},
@@ -59,7 +63,6 @@ const TEMAS=[
  {di:['Penal, parte geral: crime, ilicitude, imputabilidade, concurso',[14,15]],su:['Pix, Open Finance, tokenização e ativos virtuais',[2,9]],fi:['Risco operacional; securitização; resseguro e títulos ligados a seguros',[11,12]],co:['Conglomerado prudencial, cooperativas, consórcios e auditoria',[8]],pt:['Questões no estilo FGV',[5]],le:['Revisão do processo disciplinar',[3]],rl:['Contas de prova',[6]],en:['Uma prova anterior de inglês da FGV, no site oficial',[5]],ds:1},
  {di:['Penal: patrimônio, fé pública, Administração e finanças públicas',[16,30]],su:['Lavagem de dinheiro (Lei 9.613); câmbio (Lei 14.286)',[3,10,12]],fi:['Intermediação, estabilidade financeira e concorrência',[3,13,24]],co:['Análise vertical, horizontal e índices',[3,11]],pt:['Questões no estilo FGV',[6]],le:['Revisão de improbidade',[0,4]],rl:['Lógica e contagem',[7]],en:['Supervisão bancária em inglês',[4]],ds:2},
  {di:['Crimes contra o SFN (Lei 7.492), tributários, econômicos e falimentares',[4,17,22]],su:['Consumidor financeiro; segurança cibernética (Resolução 4.893)',[8,3,12]],fi:['Finanças digitais: fintechs, stablecoins e moeda digital',[14]],co:['Questões de Cosif e CPCs',[0,9,12]],pt:['Crase, concordância e regência em questões',[0]],le:['Revisão da Lei Anticorrupção',[4]],rl:['Geometria e gráficos em questões',[4,5]],en:['Uma prova anterior de inglês da FGV, no site oficial',[5]],ds:5},
- {di:['Questões dos três ramos; revisar os erros',[18,19,20,21,22]],su:['Questões e revisão de Basileia e pagamentos',[11,13]],fi:['Questões de todos os temas',[15,16,17,18]],co:['Questões de todos os temas',[9,10,11]],pt:['Questões no estilo FGV',[5,6]],le:['Casos de ética e improbidade',[4]],rl:['Contas e lógica em questões',[6,7]],en:['Dois textos em inglês',[5]],ds:3},
  {di:['Revisão: processo sancionador, CMN e Banco Central',[6,18]],fi:['Revisão: carteiras e renda fixa',[15,16]],co:['Revisão: CPCs com números',[9]],su:['Revisão: capital e liquidez',[11]],ds:0},
  {di:['Revisão: falência, títulos e crimes contra o SFN',[21,22]],fi:['Revisão: derivativos, VaR e crédito',[17,18]],co:['Revisão: perda esperada e análise',[10,11]],su:['Revisão: lavagem e pagamentos',[12,13]],ds:7},
  {pr:['Conferir o local de prova, o trajeto, o documento e a caneta de tubo transparente.'],di:['Bloco curto de questões',[18,22]],fi:['Bloco curto de questões',[15]],co:['Bloco curto de questões',[9]],su:['Bloco curto de questões',[11]],ds:4}
