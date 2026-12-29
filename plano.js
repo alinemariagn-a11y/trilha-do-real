@@ -5,8 +5,8 @@
 const INICIO=new Date(2026,11,28), SEMANAS=15;
 const FASES=[
  {ate:0,nome:'Início',dias:[[],                               // 29 e 30/12; folga de 31/12 a 03/01
-  [['pr',3]],
-  [['pr',1],['di',1.5],['en',.5]],
+  [['pr',1],['di',1.25],['sm',.75]],                          // só conteúdo grátis: o Gran começa em 04/01
+  [['pt',1],['rl',.75],['co',.75],['en',.5]],
   [],[],[],[]]},
  {ate:1,nome:'Base',dias:[                                    // 20 h
   [['fi',1.5],['co',1],['rl',.5]],
@@ -51,7 +51,7 @@ const FASES=[
 ];
 // Tema de cada matéria por semana e as lições do app ligadas a ele.
 const TEMAS=[
- {pr:['Teste o curso grátis do Gran e faça um diagnóstico de 30 questões: um simulado médio e um mini aqui no app. Depois, confira as aulas do Perfil 1 e comece a juntar as declarações de experiência para a prova de títulos.'],di:['Estrutura do Sistema Financeiro Nacional e primeira leitura da Lei 4.595',[1]],en:['Ler um texto curto sem dicionário',[0]]},
+ {pr:['Entenda as fases, as datas e as matérias do seu cargo: Auditor, Perfil 1, Supervisão. Depois, comece a separar as declarações de experiência para a prova de títulos.'],di:['Quem é quem no Sistema Financeiro Nacional: CMN, Banco Central e CVM',[1]],pt:['Como a FGV cobra interpretação de texto',[2]],rl:['Porcentagem, juros simples e compostos',[3]],co:['O básico: bens, direitos, dívidas e patrimônio líquido',[0]],en:['Ler um texto curto sem dicionário',[0]]},
  {di:['Estrutura do Sistema Financeiro Nacional e primeira leitura da Lei 4.595',[1]],fi:['Para que serve o sistema financeiro; valor do dinheiro no tempo',[3,1]],co:['Balanço, resultado e estrutura conceitual (CPC 00)',[0]],su:['Quem é autorizado pelo Banco Central',[4]],pt:['Interpretação de texto',[2]],le:['Princípios da Administração',[2]],rl:['Frações, porcentagem e proporção',[3]],en:['Ler um texto curto sem dicionário',[0]]},
  {di:['CMN e Banco Central (Lei 4.595, LC 179); processo administrativo (Lei 9.784)',[1,0,5,19,23]],fi:['Instrumentos e mercados financeiros',[4,5]],co:['Cosif: estrutura, contas e documentos',[0]],su:['Autorização para funcionar; capital e patrimônio mínimos',[4]],pt:['Interpretação de texto',[2]],le:['Princípios éticos da Administração e conflito de interesses',[2]],rl:['Proposições, conectivos e conjuntos',[0]],en:['Vocabulário de risco e supervisão',[0]]},
  {di:['Processo sancionador (Lei 13.506); penalidades e termo de compromisso',[6,18,25]],fi:['Risco e retorno; carteiras; CAPM',[0,6,15,21]],co:['Instrumentos financeiros; CPC 00 e CPC 46',[1,10]],su:['Segmentação, Basileia e governança',[0,5]],pt:['Classes de palavras e período',[3]],le:['Lei 8.112: deveres e proibições',[1]],rl:['Porcentagem, juros e proporcionalidade',[3,6]],en:['Pagamentos instantâneos',[1]]},
@@ -69,7 +69,7 @@ const TEMAS=[
 ];
 // Ordem de estudo das lições em cada matéria, do básico ao avançado.
 const ORD={rl:[3,0,6,5,7,4,1,2],le:[2,1,3,0,4],en:[0,1,2,3,4,5],pt:[2,3,0,4,1,5,6],co:[0,1,10,2,9,4,5,6,12,7,8,3,11],su:[4,0,5,11,6,1,7,8,2,9,13,3,10,12],fi:[3,1,4,5,0,6,15,21,7,16,19,2,8,17,20,9,22,10,18,23,11,12,13,24,14],di:[1,0,5,19,23,6,18,25,7,24,2,8,9,26,20,27,3,10,11,28,12,13,21,29,14,15,16,30,4,17,22]};
-const EVENTOS={'2027-01-04':'Abrem as inscrições, às 16h, no site da FGV. Escolha o perfil e a cidade e confira se tem direito a cotas ou atendimento especial. Hoje também começa o pedido de isenção da taxa.','2027-01-06':'Último dia para pedir isenção da taxa, até as 18h.','2027-02-04':'Último dia de inscrição, até as 18h. Confira se os documentos pedidos foram enviados.','2027-02-05':'Último dia para pagar a taxa de R$ 100.','2027-04-05':'Previsão de divulgação do local de prova.','2027-04-10':'Véspera: revisão leve, separar documento e caneta de tubo transparente, dormir cedo.','2027-04-11':'Dia da prova. Objetiva das 8h às 13h e discursiva das 16h às 20h. Portões fecham às 7h30 e às 15h30.'};
+const EVENTOS={'2027-01-04':'Hoje começam as aulas do Gran: faça a assinatura antes de abrir a primeira. Também abrem as inscrições, às 16h, no site da FGV. Escolha o perfil e a cidade e confira se tem direito a cotas ou atendimento especial. Hoje também começa o pedido de isenção da taxa.','2027-01-06':'Último dia para pedir isenção da taxa, até as 18h.','2027-02-04':'Último dia de inscrição, até as 18h. Confira se os documentos pedidos foram enviados.','2027-02-05':'Último dia para pagar a taxa de R$ 100.','2027-04-05':'Previsão de divulgação do local de prova.','2027-04-10':'Véspera: revisão leve, separar documento e caneta de tubo transparente, dormir cedo.','2027-04-11':'Dia da prova. Objetiva das 8h às 13h e discursiva das 16h às 20h. Portões fecham às 7h30 e às 15h30.'};
 // Provas anteriores da FGV com matérias parecidas. O app só aponta o endereço oficial.
 const PROVAS=[
  ['CVM 2024, inspetor','Finanças, contabilidade com CPCs, direito empresarial, português, inglês e discursiva. É a mais próxima da sua.','https://conhecimento.fgv.br/concursos/cvm24'],
